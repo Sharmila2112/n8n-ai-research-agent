@@ -1,19 +1,28 @@
 # n8n AI Research Agent
 
+![n8n](https://img.shields.io/badge/n8n-AI%20Agent-EA4B71?logo=n8n&logoColor=white)
+![OpenAI](https://img.shields.io/badge/OpenAI-LLM-412991?logo=openai&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-Tavily%20search-000000)
+![Gmail](https://img.shields.io/badge/Gmail-delivery-EA4335?logo=gmail&logoColor=white)
+
 An n8n workflow that takes a topic from a chat message, searches the live web, and emails you a cited research report as a Word document.
 
 Type `AI trends this week` into the chat, and a couple of minutes later you get an email with the full report in the body and a `.doc` file attached.
 
 ## How it works
 
+```mermaid
+flowchart LR
+    A[Chat message<br/>topic] --> B[Instant chat reply<br/>'report arrives by email']
+    A --> C[AI Agent<br/>OpenAI chat model]
+    C <--> T[Tavily MCP<br/>live web search]
+    C <--> M[Window memory<br/>last 3 turns]
+    C --> D[Markdown to HTML]
+    D --> E[Code node<br/>build Word-compatible .doc]
+    E --> F[Gmail<br/>HTML body + .doc attachment]
 ```
-Chat message
-   -> instant reply in chat ("Researching ... report will arrive by email")
-   -> AI Agent (OpenAI + Tavily web search + short-term memory)
-   -> Markdown to HTML
-   -> Code node builds a Word-compatible .doc file
-   -> Gmail sends the report (HTML body + .doc attachment)
-```
+
+The agent uses **tools through MCP (Model Context Protocol)**. It decides when and what to search, runs up to 12 reasoning and tool iterations, and writes a fixed-structure report with citations.
 
 ## Features
 
@@ -59,7 +68,7 @@ Chat message
 workflow/ai-research-agent.json    exported n8n workflow
 prompts/system-message.txt         AI Agent system message
 code/build-word-doc.js             Code node that builds the .doc file
-docs/                              screenshots
+docs/                              screenshots (to be added)
 ```
 
 ## Known limits

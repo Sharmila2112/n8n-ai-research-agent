@@ -120,7 +120,7 @@
     },
     {
       "parameters": {
-        "sendTo": "sharmila949231@gmail.com",
+        "sendTo": "YOUR_EMAIL@example.com",
         "subject": "={{ $json.title }}",
         "message": "={{ $('Markdown').item.json.data }}",
         "options": {
